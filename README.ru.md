@@ -1,8 +1,16 @@
-# Боря — McFriend Remake 1.5.17 для Minecraft 26.3
+# Боря Майнкрафт 26.3 — Макфренд 26.3 Fabric
 
-**Неофициальный порт сообщества.** Проект адаптирует McFriend Remake 1.5.17 от Serj-Kir для Minecraft 26.3 и Fabric. Оригинального Борю создал DoNila. Это бета-версия, не являющаяся официальным выпуском DoNila или Serj-Kir.
+[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-5E8C31?logo=minecraft&logoColor=white)](https://www.minecraft.net/)
+[![Fabric](https://img.shields.io/badge/Loader-Fabric-DB3E2A)](https://fabricmc.net/)
+[![Бета](https://img.shields.io/badge/Релиз-Бета_1-8A63D2)](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1)
+
+[![Скачать мод Боря](https://img.shields.io/badge/Download-Borya_mod-2EA44F?style=for-the-badge)](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1)
+
+**Неофициальный порт сообщества.** **Боря Майнкрафт 26.3** — это порт McFriend Remake 1.5.17 для Fabric. «Макфренд 26.3» — мод на друга в Майнкрафт: Боря следует за владельцем, взаимодействует с миром и говорит с помощью встроенных реплик. Удалённые ответы ИИ необязательны и требуют настроек игрока. Это мод на Борю 26.3 Fabric; оригинального Борю создал DoNila. Бета не является официальным выпуском DoNila или Serj-Kir.
 
 **Исходный проект:** [Serj-Kir/mcfriend-remake](https://github.com/Serj-Kir/mcfriend-remake) — порт основан на исходной версии **v1.5.17**.
+
+**Скачать мод Боря:** [бета для Minecraft 26.3 и Fabric](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1).
 
 English version: [README.md](README.md)
 
@@ -65,7 +73,7 @@ Fabric JAR появится в build/libs/. Сборка использует Gr
 
 ## Сообщения об ошибках
 
-Создайте issue в [репозитории порта](https://github.com/YPRus/mcfriend-remake-26.3/issues) и приложите:
+Создайте issue в [репозитории порта](https://github.com/YPRus/mcfriend-remake-26.3-port/issues) и приложите:
 
 - Версии Minecraft, Java, Fabric Loader, Fabric API и мода.
 - Краткие шаги воспроизведения и указание, возникает ли ошибка в одиночной игре или мультиплеере.

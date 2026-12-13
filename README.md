@@ -1,8 +1,16 @@
-# Borya — McFriend Remake 1.5.17 for Minecraft 26.3
+# Borya Minecraft 26.3 — McFriend Remake 26.3 Fabric Port
 
-**Unofficial community port.** This project adapts Serj-Kir’s McFriend Remake 1.5.17 to Minecraft 26.3 with Fabric. The original Borya mod was created by DoNila. This is a beta release and is not an official release by either creator.
+[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-5E8C31?logo=minecraft&logoColor=white)](https://www.minecraft.net/)
+[![Fabric](https://img.shields.io/badge/Loader-Fabric-DB3E2A)](https://fabricmc.net/)
+[![Beta](https://img.shields.io/badge/Release-Beta_1-8A63D2)](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1)
+
+[![Download Borya mod](https://img.shields.io/badge/Download-Borya_mod-2EA44F?style=for-the-badge)](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1)
+
+**Unofficial community port.** Borya is the McFriend Remake 1.5.17 port for Minecraft 26.3 using Fabric. This **Minecraft AI companion mod** is also a **Minecraft companion NPC mod**: Borya follows his owner, interacts with the world, and speaks using built-in dialogue. Remote AI replies are optional and require configuration supplied by the player. The original Borya mod was created by DoNila; this beta is not an official release by DoNila or Serj-Kir.
 
 **Upstream project:** [Serj-Kir/mcfriend-remake](https://github.com/Serj-Kir/mcfriend-remake) — based on upstream release **v1.5.17**.
+
+**Borya mod download:** [Get the Minecraft 26.3 Fabric beta](https://github.com/YPRus/mcfriend-remake-26.3-port/releases/tag/v1.5.17-26.3-beta.1).
 
 Русская версия: [README.ru.md](README.ru.md)
 
@@ -65,7 +73,7 @@ The Fabric JAR is written to build/libs/. The build uses the Gradle wrapper and 
 
 ## Bug reports
 
-Open an issue in the [port repository](https://github.com/YPRus/mcfriend-remake-26.3/issues) and include:
+Open an issue in the [port repository](https://github.com/YPRus/mcfriend-remake-26.3-port/issues) and include:
 
 - Minecraft, Java, Fabric Loader, Fabric API, and mod versions.
 - A concise reproduction and whether the issue occurs in single-player or multiplayer.
