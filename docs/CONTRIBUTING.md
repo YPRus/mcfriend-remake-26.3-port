@@ -1,32 +1,13 @@
-# Как участвовать в разработке
+# Contributing
 
-## Быстрый старт
+Contributions to the Minecraft 26.3 Fabric port are welcome. Open an issue to discuss a bug or proposed change, then submit a focused pull request against `main`.
 
-1. Прочитай `README.md` и `.opencode/skills/mcfriend-mod/SKILL.md` — там карта кода,
-   правила сборки и известные ловушки.
-2. Собери Fabric-версию:
-   ```bash
-   ./gradlew build
-   python3 tools/check_code.py
-   ```
-3. Сделай ветку от `master`, внеси change и проверь обе команды.
-4. Открой PR. Вклад фиксируется историей git — так видно, кто и что сделал.
+Build the mod from the repository root with Java 25 or newer:
 
-## Порядок работы
+    .\gradlew.bat --no-daemon compileJava jar
 
-- **Сначала работает Fabric** — это эталонная сборка. Порты Forge/NeoForge
-  делаются отдельными подпроектами (`forge/`, `neoforge/`) из remap-байткода.
-- Не меняй `src/`, `assets/` и `build.gradle` из портов — только через основной проект.
-- Новые реплики — файл в `assets/assets/mcfriend/lines/` + константа в `Lines.java`
-  и регистрация в списке загрузки (`НЕ_ЗВЕРИ`, `ШАХТА` и т.д.).
-- После изменений пересобери `publish/` и `release/` через `bash prepare_publish.sh`.
+On macOS or Linux:
 
-## Правила сообщества
+    ./gradlew --no-daemon compileJava jar
 
-- Разрешение на доработки и порты — в `docs/AUTHOR_PERMISSION.md`.
-- **Не монетизировать**: никаких платных сборок, рекламы и донатов внутри мода.
-- Сохраняй упоминание автора DoNila.
-
-## Что не коммитить
-
-`build/`, `.gradle/`, логи, `hs_err*`, временные JAR и архивы — они в `.gitignore`.
+The active source set is `src26/`; mod resources are in `assets/`. Keep the original DoNila and Serj-Kir attribution, follow the [LICENSE](../LICENSE) and [author permission terms](AUTHOR_PERMISSION.md), and do not commit credentials or private player data.
