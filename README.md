@@ -2,6 +2,8 @@
 
 **Unofficial community port.** This project adapts Serj-Kir’s McFriend Remake 1.5.17 to Minecraft 26.3 with Fabric. The original Borya mod was created by DoNila. This is a beta release and is not an official release by either creator.
 
+**Upstream project:** [Serj-Kir/mcfriend-remake](https://github.com/Serj-Kir/mcfriend-remake) — based on upstream release **v1.5.17**.
+
 Русская версия: [README.ru.md](README.ru.md)
 
 ## Compatibility

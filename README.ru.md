@@ -2,6 +2,8 @@
 
 **Неофициальный порт сообщества.** Проект адаптирует McFriend Remake 1.5.17 от Serj-Kir для Minecraft 26.3 и Fabric. Оригинального Борю создал DoNila. Это бета-версия, не являющаяся официальным выпуском DoNila или Serj-Kir.
 
+**Исходный проект:** [Serj-Kir/mcfriend-remake](https://github.com/Serj-Kir/mcfriend-remake) — порт основан на исходной версии **v1.5.17**.
+
 English version: [README.md](README.md)
 
 ## Совместимость
