@@ -1,0 +1,131 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.4'
+    id 'maven-publish'
+}
+
+version = '1.5.17'
+group = 'net.donila'
+
+// Minecraft 26.3 uses unobfuscated names; there is no Yarn mappings dependency.
+def mcVersion = '26.3'
+def fabricApiVersion = '0.169.0+26.3'
+def loaderVersion = '0.20.1'
+
+base {
+    archivesName = 'mcfriend'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+}
+
+// The original decompiled sources remain in src/; src26/ is the port work tree.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src26']
+        }
+        resources {
+            srcDirs = ['assets']
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+// JVM-аргументы для тестового клиента. Совпадают со стабильной конфигурацией
+// лаунчера из LAUNCHER_SETUP.md: -XX:-UseCompressedOops убран (падение в
+// C2-скомпилированном ThreadExecutor.runTasks), CDS выключен (-Xshare:off),
+// C2 отключён (-XX:TieredStopAtLevel=1). G1 оставляем по умолчанию:
+// ZGC на Java 25 падает в ZBarrier::mark_from_old_slow_path.
+loom {
+    runs {
+        client {
+            vmArgs("-Xmx2g", "-Xms1g", "-Xshare:off", "-XX:TieredStopAtLevel=1")
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    // Декомпилированные исходники: показывать сразу все ошибки типизации.
+    options.compilerArgs += ['-Xmaxerrs', '20000']
+}
+
+// The release stamp is generated from the checked-out source revision before resources are copied.
+// Use Gradle's process API so the build works on Windows, macOS, and Linux without a local script path.
+def betaStamp = tasks.register('betaStamp') {
+    outputs.upToDateWhen { false }
+    doLast {
+        def revision = providers.exec {
+            commandLine 'git', 'rev-parse', '--short', 'HEAD'
+        }.standardOutput.asText.get().trim()
+        if (!revision) {
+            throw new GradleException('Could not determine the source revision with Git.')
+        }
+        file('assets/assets/mcfriend/beta.txt').setText('commit ' + revision + System.lineSeparator(), 'UTF-8')
+    }
+}
+
+processResources.dependsOn betaStamp
+// ---------------------------------------------------------------------------------------------
+// Fabric client game tests (26.3). Kept in their own source set so nothing of this code or its
+// fabric.mod.json can ever reach the shipped JAR; `runClientGameTest` boots a real client,
+// executes net.donila.friend.gametest.McFriendClientGameTest and writes screenshots + logs into
+// build/gametest. tools/test_client26.ps1 drives it and archives the artifacts.
+// ---------------------------------------------------------------------------------------------
+sourceSets {
+    gametest {
+        java.srcDirs = ['gametest/java']
+        resources.srcDirs = ['gametest/resources']
+        // Loom attaches Minecraft, Fabric Loader/API and the third-party libraries to the MAIN
+        // source set's resolved classpaths, not to new source sets. Inheriting them (instead of
+        // re-declaring dependencies) gives the tests net.minecraft.client, org.slf4j,
+        // org.apache.commons.lang3.function and the mod's own classes without extra downloads.
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+    gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+loom {
+    mods {
+        "mcfriend-gametest" {
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        clientGameTest {
+            client()
+            name = "Client Game Test"
+            source sourceSets.gametest
+            vmArg "-Dfabric.client.gametest"
+            runDir "build/gametest"
+        }
+    }
+}

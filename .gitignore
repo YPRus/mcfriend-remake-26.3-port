@@ -1,0 +1,59 @@
+# Сборка и кэши Gradle
+.gradle/
+.gradle-user/
+**/.gradle/
+/build/
+/forge/build/
+/neoforge/build/
+!gradle/wrapper/gradle-wrapper.jar
+!forge/gradle/wrapper/gradle-wrapper.jar
+
+# Логи и падения JVM
+*.log
+logs/
+hs_err_pid*.log
+replay_pid*.log
+crash-reports/
+
+# Временные/бинарные артефакты
+*.class
+*.tmp
+*.jar
+*.zip
+!gradle/wrapper/gradle-wrapper.jar
+!release/v1.5.17-26.3-beta.1/mcfriend-1.5.17-26.3-fabric.jar
+jvm-args*.txt
+**/summary.txt
+**/PORT_REPORT.md
+AGENTS.md
+agents.md
+LAUNCHER_SETUP.md
+core
+core.*
+release/*.zip
+publish/*.zip
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Локальные настройки лаунчера
+launcher-backup/
+
+# Python
+__pycache__/
+*.pyc
+
+# Порт 1.16.5
+mc1165/build/
+mc1165/.gradle/
+
+# Тестовые серверы Gradle (мир, конфиги, логи)
+/run/
+neoforge/run/
+forge/run/
+mc1165/run/
+
+# Артефакты клиентских GameTest (скриншоты, логи, мир) — генерируются локально
+/reports/gametest/
